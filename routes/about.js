@@ -3,7 +3,7 @@ var router = express.Router();
 
 router.get("/about", function (req, res, next) {
   res.render("about", {
-    layout: "./Layouts/layout",
+    layout: "./layouts/layout",
     title: "About",
     welcome: "Hello World!",
   });

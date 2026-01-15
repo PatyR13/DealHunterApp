@@ -23,7 +23,7 @@ mongoose.connect('mongodb://localhost/Projekt')
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(expressLayouts);
-app.set("layout", "./Layouts/layout");
+app.set("layout", "./layouts/layout");
 
 app.use(logger("dev"));
 app.use(express.json());
@@ -63,7 +63,7 @@ app.use(function (err, req, res, next) {
 
   // render the error page
   res.status(err.status || 500);
-  res.render("error", { layout: "./Layouts/empty", title: "404" });
+  res.render("error", { layout: "./layouts/empty", title: "404" });
 });
 
 module.exports = app;

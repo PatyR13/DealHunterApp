@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 sticky-top shadow-sm">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">Projekt</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -14,6 +14,10 @@
                     <a class="nav-link" href="/deals">Deals</a>
                 </li>
             </ul>
+            
+            <!-- Accessibility Controls -->
+            <%- include('./wcag_helper') %>
+            
             <ul class="navbar-nav">
                 <% if (locals.user) { %>
                     <li class="nav-item">

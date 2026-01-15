@@ -4,7 +4,7 @@ var router = express.Router();
 /* GET home page. */
 router.get("/", function (req, res, next) {
   res.render("index", {
-    layout: "./Layouts/empty",
+    layout: "./layouts/empty",
     title: "Express",
     welcome: "Hello World!",
   });
@@ -12,7 +12,7 @@ router.get("/", function (req, res, next) {
 
 router.get("/about", function (req, res, next) {
   res.render("about", {
-    layout: "./Layouts/layout",
+    layout: "./layouts/layout",
     title: "About",
     welcome: "Hello World!",
   });

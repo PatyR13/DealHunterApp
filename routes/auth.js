@@ -4,7 +4,7 @@ const User = require('../models/User');
 
 // GET Register Page
 router.get('/register', (req, res) => {
-    res.render('auth/register', { title: 'Register', layout: './Layouts/layout' });
+    res.render('auth/register', { title: 'Register', layout: './layouts/layout' });
 });
 
 // POST Register
@@ -14,7 +14,7 @@ router.post('/register', async (req, res) => {
         // Check if user exists
         let user = await User.findOne({ email });
         if (user) {
-            return res.render('auth/register', { title: 'Register', layout: './Layouts/layout', error: 'User already exists' });
+            return res.render('auth/register', { title: 'Register', layout: './layouts/layout', error: 'User already exists' });
         }
         user = new User({ name, email, password });
         await user.save();
@@ -22,13 +22,13 @@ router.post('/register', async (req, res) => {
         res.redirect('/');
     } catch (err) {
         console.error(err);
-        res.render('auth/register', { title: 'Register', layout: './Layouts/layout', error: 'Server Error' });
+        res.render('auth/register', { title: 'Register', layout: './layouts/layout', error: 'Server Error' });
     }
 });
 
 // GET Login Page
 router.get('/login', (req, res) => {
-    res.render('auth/login', { title: 'Login', layout: './Layouts/layout' });
+    res.render('auth/login', { title: 'Login', layout: './layouts/layout' });
 });
 
 // POST Login
@@ -37,17 +37,17 @@ router.post('/login', async (req, res) => {
         const { email, password } = req.body;
         const user = await User.findOne({ email });
         if (!user) {
-            return res.render('auth/login', { title: 'Login', layout: './Layouts/layout', error: 'Invalid credentials' });
+            return res.render('auth/login', { title: 'Login', layout: './layouts/layout', error: 'Invalid credentials' });
         }
         const isMatch = await user.comparePassword(password);
         if (!isMatch) {
-            return res.render('auth/login', { title: 'Login', layout: './Layouts/layout', error: 'Invalid credentials' });
+            return res.render('auth/login', { title: 'Login', layout: './layouts/layout', error: 'Invalid credentials' });
         }
         req.session.user = { id: user._id, name: user.name, email: user.email };
         res.redirect('/');
     } catch (err) {
         console.error(err);
-        res.render('auth/login', { title: 'Login', layout: './Layouts/layout', error: 'Server Error' });
+        res.render('auth/login', { title: 'Login', layout: './layouts/layout', error: 'Server Error' });
     }
 });
 
