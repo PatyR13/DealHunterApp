@@ -1,0 +1,157 @@
+<%
+function shortText(value, maxLength) {
+  if (!value) return '';
+  if (value.length <= maxLength) return value;
+  return value.slice(0, maxLength) + '...';
+}
+%>
+
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Tips</h1>
+    <% if (mode === 'admin') { %>
+      <a href="/tips/new" class="btn btn-primary">Add Tip</a>
+    <% } %>
+  </div>
+
+  <% if (tipMessage) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= tipMessage %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <% if (mode === 'public') { %>
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Share a deal suggestion</h5>
+
+        <% if (errors && errors.length > 0) { %>
+          <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+              <% errors.forEach(error => { %>
+                <li><%= error %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form action="/tips" method="POST" novalidate>
+          <div class="mb-3">
+            <label for="url" class="form-label">Deal URL *</label>
+            <input
+              type="url"
+              class="form-control"
+              id="url"
+              name="url"
+              placeholder="https://example.com/deal"
+              required
+              value="<%= formData.url %>"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label for="message" class="form-label">Message / description *</label>
+            <textarea
+              class="form-control"
+              id="message"
+              name="message"
+              maxlength="500"
+              rows="6"
+              required
+            ><%= formData.message %></textarea>
+            <div class="form-text">Maximum 500 characters.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="email" class="form-label">Email (optional)</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="name@example.com"
+              value="<%= formData.email %>"
+            >
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Submit tip</button>
+            <% if (showBackToList) { %>
+              <a href="/tips" class="btn btn-outline-secondary">Back to tips list</a>
+            <% } %>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="card mb-4">
+      <div class="card-body">
+        <form action="/tips" method="GET" class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select">
+              <option value="all" <%= selectedStatus === 'all' ? 'selected' : '' %>>All</option>
+              <option value="new" <%= selectedStatus === 'new' ? 'selected' : '' %>>New</option>
+              <option value="processed" <%= selectedStatus === 'processed' ? 'selected' : '' %>>Processed</option>
+              <option value="rejected" <%= selectedStatus === 'rejected' ? 'selected' : '' %>>Rejected</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="sort" class="form-label">Sort by date</label>
+            <select id="sort" name="sort" class="form-select">
+              <option value="newest" <%= selectedSort === 'newest' ? 'selected' : '' %>>Newest first</option>
+              <option value="oldest" <%= selectedSort === 'oldest' ? 'selected' : '' %>>Oldest first</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <button type="submit" class="btn btn-outline-primary">Apply</button>
+            <a href="/tips" class="btn btn-outline-secondary">Reset</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <% if (!tips || tips.length === 0) { %>
+      <div class="alert alert-info" role="alert">No tips found.</div>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Date added</th>
+              <th>Status</th>
+              <th>Description</th>
+              <th>URL</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% tips.forEach(tip => { %>
+              <tr>
+                <td><%= new Date(tip.dateAdded).toLocaleString() %></td>
+                <td>
+                  <span class="badge <%= tip.status === 'new' ? 'bg-primary' : (tip.status === 'processed' ? 'bg-success' : 'bg-danger') %>">
+                    <%= tip.status %>
+                  </span>
+                </td>
+                <td><%= shortText(tip.message, 100) %></td>
+                <td>
+                  <a href="<%= tip.url %>" target="_blank" rel="noopener noreferrer"><%= shortText(tip.url, 50) %></a>
+                </td>
+                <td class="text-end">
+                  <a href="/tips/<%= tip._id %>" class="btn btn-sm btn-outline-primary">Details</a>
+                  <form action="/tips/<%= tip._id %>/delete" method="POST" class="d-inline" onsubmit="return confirm('Delete this tip?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  <% } %>
+</div>

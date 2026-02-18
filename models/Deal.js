@@ -24,7 +24,21 @@ const dealSchema = new mongoose.Schema({
     dateAdded: {
         type: Date,
         default: Date.now
-    }
+    },
+    comments: [{
+        author: {
+            type: String,
+            required: true
+        },
+        text: {
+            type: String,
+            required: true
+        },
+        dateAdded: {
+            type: Date,
+            default: Date.now
+        }
+    }]
 });
 
 // Virtual for identifying "Hot" or "Cold" status

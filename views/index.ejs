@@ -1,2 +1,68 @@
-<h1><%= title %></h1>
-<p>Welcome to <%= welcome %></p>
+<% if (locals.successMessage) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <%= successMessage %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>
+
+<!-- Hero Section -->
+<div class="px-4 py-5 my-5 text-center">
+    <i class="bi bi-tags-fill text-primary" style="font-size: 4rem;"></i>
+    <h1 class="display-5 fw-bold text-body-emphasis">Welcome to DealHunter</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            Discover and share the hottest deals on the internet! Vote for your favorite bargains, 
+            track prices, and never miss a great offer again.
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/deals" class="btn btn-primary btn-lg px-4 gap-3">Browse Deals</a>
+            <% if (!locals.user) { %>
+                <a href="/auth/register" class="btn btn-outline-secondary btn-lg px-4">Join Community</a>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4 py-5 row-cols-1 row-cols-md-3">
+    <div class="col d-flex align-items-start">
+        <div class="icon-square text-body-emphasis bg-body-secondary d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3" style="width: 3rem; height: 3rem; border-radius: 0.75rem;">
+            <i class="bi bi-fire"></i>
+        </div>
+        <div>
+            <h3 class="fs-2 text-body-emphasis">Hot Deals</h3>
+            <p>Community-voted deals with temperature ratings. The hotter the deal, the better the bargain!</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <div class="icon-square text-body-emphasis bg-body-secondary d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3" style="width: 3rem; height: 3rem; border-radius: 0.75rem;">
+            <i class="bi bi-people"></i>
+        </div>
+        <div>
+            <h3 class="fs-2 text-body-emphasis">Community Driven</h3>
+            <p>Real people sharing real deals. Vote, comment, and help others save money.</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <div class="icon-square text-body-emphasis bg-body-secondary d-inline-flex align-items-center justify-content-center fs-4 flex-shrink-0 me-3" style="width: 3rem; height: 3rem; border-radius: 0.75rem;">
+            <i class="bi bi-bell"></i>
+        </div>
+        <div>
+            <h3 class="fs-2 text-body-emphasis">Never Miss Out</h3>
+            <p>Get notified about the best deals in categories you care about. Stay ahead of the crowd!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="px-4 py-5 my-5 text-center bg-light rounded-3">
+    <h2 class="display-6 fw-bold text-body-emphasis">Ready to Start Saving?</h2>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            Join thousands of smart shoppers who save money every day with DealHunter.
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/deals" class="btn btn-primary btn-lg px-4">Explore Deals Now</a>
+        </div>
+    </div>
+</div>

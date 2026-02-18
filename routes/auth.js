@@ -10,7 +10,13 @@ router.get('/register', (req, res) => {
 // POST Register
 router.post('/register', async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, confirmPassword } = req.body;
+        
+        // Check if passwords match
+        if (password !== confirmPassword) {
+            return res.render('auth/register', { title: 'Register', layout: './layouts/layout', error: 'Passwords do not match' });
+        }
+        
         // Check if user exists
         let user = await User.findOne({ email });
         if (user) {
@@ -19,6 +25,7 @@ router.post('/register', async (req, res) => {
         user = new User({ name, email, password });
         await user.save();
         req.session.user = { id: user._id, name: user.name, email: user.email };
+        req.session.successMessage = 'Registration successful! Welcome to DealHunter.';
         res.redirect('/');
     } catch (err) {
         console.error(err);

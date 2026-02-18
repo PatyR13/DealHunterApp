@@ -1,0 +1,73 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <h1 class="mb-4">Add New Deal</h1>
+            
+            <form action="/deals" method="POST" class="needs-validation" novalidate>
+                <input type="hidden" name="tipId" value="<%= prefill?.tipId || '' %>">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title" name="title" value="<%= prefill?.title || '' %>" required>
+                    <div class="invalid-feedback">
+                        Please provide a title.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="4" required><%= prefill?.description || '' %></textarea>
+                    <div class="invalid-feedback">
+                        Please provide a description.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="imageUrl" class="form-label">Image URL</label>
+                    <input type="url" class="form-control" id="imageUrl" name="imageUrl" value="<%= prefill?.imageUrl || '' %>" placeholder="https://example.com/image.jpg" required>
+                    <div class="invalid-feedback">
+                        Please provide a valid image URL.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-select" id="category" name="category" required>
+                        <option value="" <%= !prefill?.category ? 'selected' : '' %> disabled>Choose category...</option>
+                        <option value="Electronics" <%= prefill?.category === 'Electronics' ? 'selected' : '' %>>Electronics</option>
+                        <option value="Fashion" <%= prefill?.category === 'Fashion' ? 'selected' : '' %>>Fashion</option>
+                        <option value="Home" <%= prefill?.category === 'Home' ? 'selected' : '' %>>Home</option>
+                        <option value="Books" <%= prefill?.category === 'Books' ? 'selected' : '' %>>Books</option>
+                        <option value="Sports" <%= prefill?.category === 'Sports' ? 'selected' : '' %>>Sports</option>
+                        <option value="Other" <%= prefill?.category === 'Other' ? 'selected' : '' %>>Other</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Please select a category.
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="/deals" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Add Deal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Bootstrap validation
+(function () {
+    'use strict'
+    var forms = document.querySelectorAll('.needs-validation')
+    Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+})()
+</script>

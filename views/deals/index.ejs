@@ -2,6 +2,9 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Deals</h1>
+            <% if (user) { %>
+                <a href="/deals/new" class="btn btn-success btn-lg">Add Deal</a>
+            <% } %>
         </div>
 
         <% if (!deals || deals.length===0) { %>
