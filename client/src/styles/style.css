@@ -1,0 +1,39 @@
+body {
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #00b7ff;
+}
+
+/* Deal Card Styles */
+.deal-image {
+  height: 225px;
+  object-fit: cover;
+}
+
+.vote-btn {
+  color: #666;
+  transition: color 0.2s;
+}
+
+.vote-btn:hover {
+  color: #333;
+}
+
+.temperature {
+  font-weight: bold;
+  margin: 0 0.5rem;
+}
+
+.temperature.hot {
+  color: #dc3545;
+}
+
+.temperature.cold {
+  color: #0dcaf0;
+}
+
+.temperature.neutral {
+  color: #666;
+}

@@ -12,6 +12,7 @@ const usersRouter = require("./routes/users");
 const authRouter = require("./routes/auth");
 const dealsRouter = require("./routes/deals");
 const tipsRouter = require("./routes/tips");
+const apiRouter = require("./routes/api");
 
 const app = express();
 
@@ -51,6 +52,7 @@ app.use("/users", usersRouter);
 app.use("/auth", authRouter);
 app.use("/deals", dealsRouter);
 app.use("/tips", tipsRouter);
+app.use("/api", apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {

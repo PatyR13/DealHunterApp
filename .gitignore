@@ -40,3 +40,8 @@ next-env.d.ts
 
 # docs
 docs
+
+# local tooling
+.claude
+CLAUDE.md
+.smart-learning
